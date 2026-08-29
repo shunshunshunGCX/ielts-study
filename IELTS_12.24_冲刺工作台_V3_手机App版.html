@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>IELTS 12.24 Mobile App</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#f5f6fb;
+ font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",Arial;
+ color:#222;
+ padding-bottom:75px;
+}
+.header{
+ background:linear-gradient(135deg,#536dfe,#7c4dff);
+ color:white;
+ padding:28px 20px 35px;
+ border-radius:0 0 28px 28px;
+}
+.header h1{font-size:24px;margin:0 0 10px}
+.count{font-size:42px;font-weight:bold}
+.sub{opacity:.9}
+.container{padding:16px}
+.card{
+ background:white;
+ border-radius:20px;
+ padding:18px;
+ margin-bottom:14px;
+ box-shadow:0 5px 16px rgba(0,0,0,.06);
+}
+.statbox{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:-25px;
+}
+.stat{
+ background:white;
+ border-radius:18px;
+ padding:16px;
+ text-align:center;
+ box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+.big{font-size:24px;font-weight:bold}
+.task{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:12px 0;
+ border-bottom:1px solid #eee;
+}
+.task:last-child{border:0}
+input[type=checkbox]{
+ width:22px;height:22px;
+}
+button{
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:14px;
+ background:#536dfe;
+ color:white;
+ font-size:16px;
+ margin-top:12px;
+}
+textarea,input[type=text]{
+ width:100%;
+ border:1px solid #ddd;
+ border-radius:12px;
+ padding:12px;
+}
+.progress{
+ height:12px;
+ background:#eee;
+ border-radius:20px;
+ overflow:hidden;
+}
+.bar{
+ height:100%;
+ width:0%;
+ background:#536dfe;
+}
+.nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:65px;
+ background:white;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ box-shadow:0 -3px 15px rgba(0,0,0,.1);
+}
+.nav div{
+ text-align:center;
+ font-size:12px;
+}
+.icon{font-size:22px}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🎯 IELTS 12.24</h1>
+<div class="sub">6.5冲刺工作台</div>
+<p>距离考试</p>
+<div class="count" id="days"></div>
+</div>
+
+<div class="container">
+
+<div class="statbox">
+<div class="stat">
+<div>🔥连续打卡</div>
+<div class="big" id="streak">0</div>
+</div>
+<div class="stat">
+<div>📈完成率</div>
+<div class="big" id="rate">0%</div>
+</div>
+</div>
+
+
+<div class="card">
+<h2>📌 今日任务</h2>
+
+<label class="task">
+<input type="checkbox" class="box">
+<span>📚 单词 20分钟</span>
+</label>
+
+<label class="task">
+<input type="checkbox" class="box">
+<span>📖 阅读 30分钟</span>
+</label>
+
+<label class="task">
+<input type="checkbox" class="box">
+<span>🎧 听力 30分钟</span>
+</label>
+
+<label class="task">
+<input type="checkbox" class="box">
+<span>🗣 口语 20分钟</span>
+</label>
+
+<label class="task">
+<input type="checkbox" class="box">
+<span>✍ 写作 20分钟</span>
+</label>
+
+<br>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<p id="txt">0%</p>
+
+<button onclick="save()">✅ 今日打卡</button>
+
+</div>
+
+
+<div class="card">
+<h2>📝 今日复盘</h2>
+<textarea id="review" rows="4" placeholder="今天收获 / 问题 / 明天调整"></textarea>
+</div>
+
+
+<div class="card">
+<h2>📚 快捷入口</h2>
+<p>🎧 Listening 错题库</p>
+<p>📖 Reading 精读库</p>
+<p>✍ Writing 素材库</p>
+<p>🗣 Speaking 话题库</p>
+</div>
+
+
+</div>
+
+
+<div class="nav">
+<div>
+<div class="icon">🏠</div>
+首页
+</div>
+<div>
+<div class="icon">✅</div>
+打卡
+</div>
+<div>
+<div class="icon">📚</div>
+资料
+</div>
+<div>
+<div class="icon">📊</div>
+统计
+</div>
+</div>
+
+
+<script>
+
+let target=new Date("2026-12-24");
+let days=Math.ceil((target-new Date())/86400000);
+document.getElementById("days").innerText=days+"天";
+
+const boxes=document.querySelectorAll(".box");
+
+function update(){
+let done=[...boxes].filter(x=>x.checked).length;
+let p=Math.round(done/5*100);
+bar.style.width=p+"%";
+rate.innerText=p+"%";
+txt.innerText="今日完成："+p+"%";
+}
+
+boxes.forEach(x=>x.onchange=update);
+
+let records=JSON.parse(localStorage.getItem("ieltsMobile")||"[]");
+
+function save(){
+records.push({
+date:new Date().toLocaleDateString(),
+review:review.value
+});
+localStorage.setItem("ieltsMobile",JSON.stringify(records));
+streak.innerText=records.length;
+alert("打卡成功！");
+}
+
+streak.innerText=records.length;
+
+</script>
+
+</body>
+</html>
